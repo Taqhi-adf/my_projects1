@@ -1,0 +1,28 @@
+#1.download / install libraries
+!pip install pandas
+#2.import the necessary libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+
+#3.load sales data
+df = pd.read_csv('sales_data.csv')
+
+#show basic statistics
+print(df.describe())
+
+# plot sales over time
+df['Date'] = pd.to_datetime(df['Date'])
+df.groupby('Date') ['Sales'].sum().plot(kind = 'line',title = 'total Sales over Time')
+plt.show()
+
+#correlation heatmap
+
+correlation = df.corr()
+plt.matshow(correlation)
+plt.colorbar()
+
+# Top 5 products by sales
+top_products = df.groupby('Product')['Sales'].sum().nlargest(5)
+top_products.plot(kind = 'bar', title = 'Top 5 Products by Sales')
+plt.show()
+print(top_products)
